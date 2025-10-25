@@ -11,7 +11,7 @@ int close(int fd)
 	//when it returns 0 - succesfully closed
 	//errno - error number
 
-	int output = syscall(3, fd); //3 is the syscall for close: x64.syscall.sh link from lab1
+	int output = syscall(__NR_close, fd); //3 is the syscall for close: x64.syscall.sh link from lab1
 
     if(output < 0){
 		errno = -output; //errno could be only possitive

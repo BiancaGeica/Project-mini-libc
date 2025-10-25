@@ -8,7 +8,7 @@
 int open(const char *filename, int flags, ...)//flags: ways to tell the system how to open the file, 3-file permissions
 {
 	/* TODO: Implement open system call. */
-    int output = syscall(2, filename, flags);
+    int output = syscall(__NR_open, filename, flags);
 
 	if(output < 0){
 		errno = -output;
