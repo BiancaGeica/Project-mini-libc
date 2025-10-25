@@ -8,5 +8,11 @@
 int stat(const char *restrict path, struct stat *restrict buf)
 {
 	/* TODO: Implement stat(). */
-	return -1;
+	int descriptor = syscall(__NR_stat, path, buf);
+
+	if(descriptor < 0){
+		errno = -descriptor;
+		return -1;
+	}
+	return descriptor;
 }
