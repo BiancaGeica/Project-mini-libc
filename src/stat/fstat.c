@@ -4,8 +4,15 @@
 #include <internal/syscall.h>
 #include <errno.h>
 
-int fstat(int fd, struct stat *st)
+int fstat(int fd, struct stat *st) //file status - da informatii despre un fisier
 {
 	/* TODO: Implement fstat(). */
-	return -1;
+	int descriptor = syscall(__NR_fstat, fd, st);
+
+	if(descriptor < 0){
+		errno = -descriptor;
+		return -1;
+	}
+
+	return descriptor;
 }
