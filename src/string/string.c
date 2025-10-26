@@ -196,9 +196,9 @@ char *strchr(const char *str, int c)
 char *strrchr(const char *str, int c)
 {
 	/* TODO: Implement strrchr(). */
-	//Returns a pointer to the last occurrence of character in the C string str.
-	//The terminating null-character is considered part of the C string. 
-	//Therefore, it can also be located to retrieve a pointer to the end of a string.
+	//gives pointer to the last location where was c found
+	//null is considered part of the string
+	//c could be null, in this situation should point to the final null
 
 	int i = 0;
 	char *ptr = NULL;
@@ -220,8 +220,8 @@ char *strrchr(const char *str, int c)
 char *strstr(const char *haystack, const char *needle)
 {
 	/* TODO: Implement strstr(). */
-	// Returns a pointer to the first occurrence of needle in haystack, or a null pointer if needle is not part of haystack.
-    //The matching process does not include the terminating null-characters, but it stops there.
+	// Returns a pointer to the first location of needle in haystack, or a null pointer if needle is not part of haystack.
+    //it doesn t include the last null
 
 	int i = 0, j = 0;
 	char *ptr = NULL;
@@ -253,7 +253,7 @@ char *strstr(const char *haystack, const char *needle)
 char *strrstr(const char *haystack, const char *needle)
 {
 	/* TODO: Implement strrstr(). */
-	//strrstr( ) function returns pointer to the last occurrence of the string in a given string. 
+	//returns pointer to the last location of the second string in the first one. 
 
     int i = 0, j = 0;
 	char *ptr = NULL;
@@ -286,10 +286,10 @@ char *strrstr(const char *haystack, const char *needle)
 void *memcpy(void *destination, const void *source, size_t num)
 {
 	/* TODO: Implement memcpy(). */
-	//Copies the values of num bytes from the location pointed to by source directly to the memory block pointed to by destination.
+	//Copies the values of the given number of bytes from the location pointed to by source to the memory block pointed to by destination.
     //The underlying type of the objects pointed to by both the source and destination pointers are irrelevant for this function; 
-	//The result is a binary copy of the data.
-	//The function does not check for any terminating null character in source - it always copies exactly num bytes.
+	//result -> binary copy of data
+	//the null character is irrelevant
 
     unsigned char *destination_thing = (unsigned char*) destination;
 	unsigned char *source_thing = (unsigned char*) source;
@@ -309,10 +309,10 @@ void *memmove(void *destination, const void *source, size_t num)
 {
 	/* TODO: Implement memmove(). */
 	//Copies the values of num bytes from the location pointed by source to the memory block pointed by destination.
-	//Copying takes place as if an intermediate buffer were used, allowing the destination and source to overlap.
-	//The function does not check for any terminating null character in source - it always copies exactly num bytes.
-	//The underlying type of the objects pointed by both the source and destination pointers are irrelevant for this function; 
-	//The result is a binary copy of the data.
+	//Copying uses a buffer, the destination and source can overlap.
+	//The null character is irrelevant
+	//The initial type of the things pointed by the source and destination pointers are irrelevant  
+	//The result -> binary copy of data
 	
 	unsigned char *destination_thing = (unsigned char*) destination;
     const unsigned char *source_thing = (const unsigned char*) source;
