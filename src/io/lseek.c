@@ -10,7 +10,7 @@
 off_t lseek(int fd, off_t offset, int whence) //lseek = bookmark, offset = how far, wwhence = FROM where
 {
 	/* TODO: Implement lseek(). */
-    int descriptor = syscall(__NR_lseek, fd, offset, whence);
+    off_t descriptor = syscall(__NR_lseek, fd, offset, whence);
 
 	if(descriptor < 0){
 		errno = -descriptor;
