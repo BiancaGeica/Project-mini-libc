@@ -4,11 +4,10 @@
 
 char *strcpy(char *destination, const char *source)
 {
-	//Copies the C string pointed by source into the array pointed by destination, 
-	//including the terminating null character (and stopping at that point).
-	
+	//includes the terminating null character (and stopping at that point).
+
 	int i = 0;
-	
+
 	while(*(source + i) != '\0'){
 		*(destination + i) = *(source + i);
 		i++;
@@ -21,9 +20,7 @@ char *strcpy(char *destination, const char *source)
 
 char *strncpy(char *destination, const char *source, size_t len)
 {
-	//Copies the first num characters of source to destination.
-	//If the end of the source C string (which is signaled by a null-character) is found before 
-	//num characters have been copied, destination is padded with zeros until a total of num characters have been written to it.
+	//If the end of the source string is found the characters have been copied, destination is filled with zeros
 
     int i = 0;
 
@@ -32,7 +29,7 @@ char *strncpy(char *destination, const char *source, size_t len)
 		i++;
 		len--;
 	}
- 
+
     /*if(len == 0){
 		*(destination + i) = '\0';
 	}*/
@@ -49,18 +46,18 @@ char *strncpy(char *destination, const char *source, size_t len)
 char *strcat(char *destination, const char *source)
 {
 	/* TODO: Implement strcat(). */
-	//Appends a copy of the source string to the destination string. 
-	//The terminating null character in destination is overwritten by the first character of source, 
+	//Appends a copy of the source string to the destination string.
+	//The terminating null character in destination is overwritten by the first character of source,
 	//and a null-character is included at the end of the new string formed by the concatenation of both in destination.
 
     int i = 0;
 
-	while(*(destination + i) != '\0'){
+	while (*(destination + i) != '\0'){
         i++;
 	}
 
     int j = 0;
-	while(*(source + j) != '\0'){
+	while (*(source + j) != '\0'){
 		*(destination + i) = *(source + j);
 		j++;
 		i++;
@@ -74,16 +71,17 @@ char *strcat(char *destination, const char *source)
 char *strncat(char *destination, const char *source, size_t len)
 {
 	// Appends the first num characters of source to destination, plus a terminating null-character.
-	//If the length of the C string in source is less than num, only the content up to the terminating null-character is copied.
+	//If the length of the C string < num,
+	//only the content up to the terminating null-character is copied.
 
     int i = 0;
 
-	while(*(destination + i) != '\0'){
+	while (*(destination + i) != '\0'){
 		i++;
 	}
 
 	int j = 0;
-	while(*(source + j) != '\0' && len != 0){
+	while (*(source + j) != '\0' && len != 0){
 		*(destination + i) = *(source + j);
 		j++;
 		i++;
@@ -99,28 +97,25 @@ int strcmp(const char *str1, const char *str2)
 {
 	/* TODO: Implement strcmp(). */
 	//Compares the C string str1 to the C string str2.
-	//This function starts comparing the first character of each string. 
-	//If they are equal to each other, it continues with the following pairs 
+	//This function starts comparing the first character of each string.
+	//If they are equal to each other, it continues with the following pairs
 	//until the characters differ or until a terminating null-character is reached.
 
 	int i = 0;
-	while(*(str1 + i) != '\0' && *(str2 + i) != '\0'){
-         if(*(str1 + i) < *(str2 + i)){
+	while (*(str1 + i) != '\0' && *(str2 + i) != '\0'){
+         if (*(str1 + i) < *(str2 + i)){
 			return -1;
-		 }
-		 else if(*(str1 + i) > *(str2 + i)){
+		 }else if (*(str1 + i) > *(str2 + i)){
 			return 1;
 		 }
 		 i++;
 	}
 
-	if(*(str1 + i) == '\0' && *(str2 + i) == '\0'){
+	if (*(str1 + i) == '\0' && *(str2 + i) == '\0'){
 		return 0;
-	}
-	else if(*(str1 + i) == '\0'){
+	}else if (*(str1 + i) == '\0'){
 		return -1;
-	}
-	else if(*(str2 + i) == '\0'){
+	}else if (*(str2 + i) == '\0'){
 		return 1;
 	}
 }
@@ -129,30 +124,24 @@ int strncmp(const char *str1, const char *str2, size_t len)
 {
 	/* TODO: Implement strncmp(). */
 	// Compares up to num characters of the C string str1 to those of the C string str2.
-    //This function starts comparing the first character of each string. 
-	//If they are equal to each other, it continues with the following pairs until the characters differ, 
-	//until a terminating null-character is reached, or until len characters match in both strings, whichever happens first.
-
+    //the null character should be reached
 	int i = 0;
-	while(*(str1 + i) != '\0' && *(str2 + i) != '\0' && len != 0){
-		if(*(str1 + i) < *(str2 + i)){
+	while (*(str1 + i) != '\0' && *(str2 + i) != '\0' && len != 0){
+		if (*(str1 + i) < *(str2 + i)){
 			return -1;
-		}
-		else if(*(str1 + i) > *(str2 + i)){
+		}else if (*(str1 + i) > *(str2 + i)){
 			return 1;
 		 }
 		 i++;
 		 len--;
 	}
 
-	if(len != 0){
-        if(*(str1 + i) == '\0' && *(str2 + i) == '\0'){
+	if (len != 0){
+        if (*(str1 + i) == '\0' && *(str2 + i) == '\0'){
 		    return 0;
-	    }
-	    else if(*(str1 + i) == '\0'){
+	    }else if (*(str1 + i) == '\0'){
 		    return -1;
-	    }   
-	    else if(*(str2 + i) == '\0'){
+	    }else if (*(str2 + i) == '\0'){
 		    return 1;
 	    }
 	}
@@ -174,9 +163,9 @@ char *strchr(const char *str, int c)
 {
 	/* TODO: Implement strchr(). */
 	//Returns a pointer to the first occurrence of character in the C string str.
-    //The terminating null-character is considered part of the C string. 
+    //The terminating null-character is considered part of the C string.
     //Therefore, it can also be located in order to retrieve a pointer to the end of a string.
-    
+
 	int i = 0;
 
 	while(*(str + i) != '\0'){
@@ -203,14 +192,14 @@ char *strrchr(const char *str, int c)
 	int i = 0;
 	char *ptr = NULL;
 
-    while(*(str + i) != '\0'){
-		if((char)c == *(str + i)){
+    while (*(str + i) != '\0'){
+		if ((char)c == *(str + i)){
 			ptr = (str + i);
 		}
 		i++;
 	}
 
-    if(c == '\0'){
+    if (c == '\0'){
 		ptr = (str + i);
 	}
 
@@ -253,7 +242,7 @@ char *strstr(const char *haystack, const char *needle)
 char *strrstr(const char *haystack, const char *needle)
 {
 	/* TODO: Implement strrstr(). */
-	//returns pointer to the last location of the second string in the first one. 
+	//returns pointer to the last location of the second string in the first one.
 
     int i = 0, j = 0;
 	char *ptr = NULL;
@@ -286,8 +275,9 @@ char *strrstr(const char *haystack, const char *needle)
 void *memcpy(void *destination, const void *source, size_t num)
 {
 	/* TODO: Implement memcpy(). */
-	//Copies the values of the given number of bytes from the location pointed to by source to the memory block pointed to by destination.
-    //The underlying type of the objects pointed to by both the source and destination pointers are irrelevant for this function; 
+	//Copies the values of the given
+	//number of bytes from the location
+	// pointed to by source to the memory block pointed to by destination.
 	//result -> binary copy of data
 	//the null character is irrelevant
 
@@ -296,8 +286,7 @@ void *memcpy(void *destination, const void *source, size_t num)
 
     size_t i = 0;
 
-    while(i < num){
-		
+    while (i < num){
 		*(destination_thing + i) = *(source_thing + i);
 		i++;
 	}
@@ -311,9 +300,9 @@ void *memmove(void *destination, const void *source, size_t num)
 	//Copies the values of num bytes from the location pointed by source to the memory block pointed by destination.
 	//Copying uses a buffer, the destination and source can overlap.
 	//The null character is irrelevant
-	//The initial type of the things pointed by the source and destination pointers are irrelevant  
+	//The initial type of the things pointed by the source and destination pointers are irrelevant
 	//The result -> binary copy of data
-	
+
 	unsigned char *destination_thing = (unsigned char*) destination;
     const unsigned char *source_thing = (const unsigned char*) source;
 
@@ -322,7 +311,6 @@ void *memmove(void *destination, const void *source, size_t num)
 	}
 
 	if(source_thing < destination_thing && destination_thing < source_thing + num){
-		
 		size_t i = num;
 		while(i > 0){
            *(destination_thing + (i - 1)) = *(source_thing + (i - 1));
@@ -342,7 +330,6 @@ void *memmove(void *destination, const void *source, size_t num)
 int memcmp(const void *ptr1, const void *ptr2, size_t num)
 {
 	/* TODO: Implement memcmp(). */
-	//Compares the first num bytes of the block of memory pointed by ptr1 to the first num bytes pointed by ptr2, 
 	//returning zero if they all match or a value different from zero representing which is greater if they do not.
 
     unsigned char *ptr1_thing = (unsigned char*) ptr1;
@@ -352,8 +339,7 @@ int memcmp(const void *ptr1, const void *ptr2, size_t num)
 	while(i < num){
 		if(*(ptr1_thing + i) < *(ptr2_thing + i)){
 			return -1;
-		}
-		else if(*(ptr1_thing + i) > *(ptr2_thing + i)){
+		}else if (*(ptr1_thing + i) > *(ptr2_thing + i)){
 			return 1;
 		 }
 		 i++;
@@ -365,7 +351,6 @@ int memcmp(const void *ptr1, const void *ptr2, size_t num)
 void *memset(void *source, int value, size_t num)
 {
 	/* TODO: Implement memset(). */
-	//Sets the first num bytes of the block of memory pointed by ptr to the specified value (interpreted as an unsigned char).
 	unsigned char *ptr_source = (unsigned char*)source;
 
 	size_t i = 0;

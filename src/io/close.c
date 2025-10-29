@@ -13,7 +13,7 @@ int close(int fd)
 
 	int output = syscall(__NR_close, fd); //3 is the syscall for close: x64.syscall.sh link from lab1
 
-    if(output < 0){
+    if (output < 0){
 		errno = -output; //errno could be only possitive
 		return -1;
 	}

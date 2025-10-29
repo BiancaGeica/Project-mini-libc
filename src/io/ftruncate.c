@@ -5,12 +5,12 @@
 #include <errno.h>
 #include <sys/types.h>
 
-int ftruncate(int fd, off_t length) //cuts or extends function 
+int ftruncate(int fd, off_t length) //cuts or extends function
 {
 	/* TODO: Implement ftruncate(). */
 	int descriptor = syscall(__NR_ftruncate, fd, length);
 
-	if(descriptor < 0){
+	if (descriptor < 0){
 		errno = -descriptor;
 		return -1;
 	}
