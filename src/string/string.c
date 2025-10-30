@@ -170,13 +170,13 @@ char *strchr(const char *str, int c)
 
 	while(*(str + i) != '\0'){
 		if(c == *(str + i)){
-          return (str + i);
+          return (char *)(str + i);
 		}
 		i++;
 	}
 
-	if(c == NULL){
-		return (str + i);
+	if((char) c == NULL){
+		return (char *)(str + i);
 	}
 
 	return NULL;
@@ -194,13 +194,13 @@ char *strrchr(const char *str, int c)
 
     while (*(str + i) != '\0'){
 		if ((char)c == *(str + i)){
-			ptr = (str + i);
+			ptr = (char *)(str + i);
 		}
 		i++;
 	}
 
     if (c == '\0'){
-		ptr = (str + i);
+		ptr = (char *)(str + i);
 	}
 
 	return ptr;
