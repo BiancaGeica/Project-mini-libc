@@ -91,7 +91,7 @@ void *realloc(void *ptr, size_t size)
 		return NULL;
 	}
 
-	int lungime_nod = nod_lista->len;
+	//int lungime_nod = nod_lista->len;
 	void *pointer_nou = malloc(size);
 	if(pointer_nou == NULL){
 		return NULL;
