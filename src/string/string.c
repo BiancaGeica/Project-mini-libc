@@ -175,7 +175,7 @@ char *strchr(const char *str, int c)
 		i++;
 	}
 
-	if((char) c == NULL){
+	if((char) c == '\0'){
 		return (char *)(str + i);
 	}
 
@@ -220,7 +220,7 @@ char *strstr(const char *haystack, const char *needle)
 	}
 
 	while(*(haystack + i) != '\0'){
-		ptr = (haystack + i);
+		ptr = (char *)(haystack + i);
 		j = 0;
 		int k = i;
 		while(*(needle + j) != '\0' && *(haystack + k) != '\0'){
@@ -253,7 +253,7 @@ char *strrstr(const char *haystack, const char *needle)
 	}
 
 	while(*(haystack + i) != '\0'){
-		ptr = (haystack + i);
+		ptr = (char *)(haystack + i);
 		j = 0;
 		int k = i;
 		while(*(needle + j) != '\0' && *(haystack + k) != '\0'){
