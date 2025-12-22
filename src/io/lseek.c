@@ -7,7 +7,7 @@
 
 //off t: offset type
 
-off_t lseek(int fd, off_t offset, int whence) //lseek = bookmark, offset = how far, wwhence = FROM where
+off_t lseek(int fd, off_t offset, int whence) //lseek = bookmark, offset = how far, whence = FROM where
 {
 	/* TODO: Implement lseek(). */
     off_t descriptor = syscall(__NR_lseek, fd, offset, whence);

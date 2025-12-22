@@ -11,26 +11,26 @@ void *malloc(size_t size)
 {
 	/* TODO: Implement malloc(). */
 	void *pointer = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
-	//NULL = nu am neaparat o adresa unde vreau memorie,
-	//primesc random, pot pune si adresa unde vreau memorie in loc
-	//size = cata memorie vreau
-	//PROT_READ = vreau sa citesc din memorie,
-	// PROT_WRITE = vreau sa citesc din memorie,
-	//| (sau) = le fac pe ambele (permisiuni)
-	//ANONYMOUS = poate avea spatiul nealocat
-	//PRIVATE = spatiul alocat unui proces nu este vizibil altui proces
-	// -1 = file descriptor, este -1 pt ca am pus MAP_ANONYMOUS
-	//0 = pozitia initiala este 0
+	//NULL = I don't necessarily have an address where I want memory,
+	//I receive a random one, I can also specify the address where I want memory instead
+	//size = how much memory I want
+	//PROT_READ = I want to read from memory,
+	//PROT_WRITE = I want to write to memory,
+	//| (or) = I do both (permissions)
+	//ANONYMOUS = the space can be unallocated
+	//PRIVATE = the allocated space of one process is not visible to another process
+	//-1 = file descriptor, it's -1 because we used MAP_ANONYMOUS
+	//0 = the initial position is 0
 
-	//aici se aloca propriu-zis, dar inca nu e salvat
+	//here the allocation actually happens, but it's not saved yet
 
 	if (pointer == MAP_FAILED){
 		return NULL;
 	}
 
-    mem_list_add(pointer, size); //nu dadeau testele pana nu am observat
-	                             // biblioteca <internal/mm/mem_list.h> si am adaugat asta
-	//practic functia este folosita pentru a salva
+    mem_list_add(pointer, size); //tests were failing until I discovered
+	                             //the <internal/mm/mem_list.h> library and added this
+	//this function is essentially used for saving
 
     return pointer;
 }
@@ -40,17 +40,17 @@ void *calloc(size_t nmemb, size_t size)
 	/* TODO: Implement calloc(). */
 	size_t dimensiune_totala = nmemb * size;
 
-    if (nmemb != 0 && dimensiune_totala/nmemb != size){ //verificam sa nu depaseasca dimeniunea alocata
+    if (nmemb != 0 && dimensiune_totala/nmemb != size){ 
 		return NULL;
 	}
 
-	void *pointer = malloc(dimensiune_totala); //ii dam spatiu
+	void *pointer = malloc(dimensiune_totala); //I give it space
 
 	if (pointer == NULL){
 		return NULL;
 	}
 
-    memset(pointer, 0, dimensiune_totala); //punem in spatiul dat null ca la calloc trebuie sa fie initializat
+    memset(pointer, 0, dimensiune_totala); //we set the space to null because calloc requires it to be initialized
 
 	return pointer;
 }

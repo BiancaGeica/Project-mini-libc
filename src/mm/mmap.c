@@ -4,7 +4,7 @@
 #include <errno.h>
 #include <internal/syscall.h>
 
-// mmap ia memorie de la sistemul de operare si malloc ia memoria si o gestioneaza
+// mmap gets memory from the operating system and malloc takes the memory and manages it
 void *mmap(void *addr, size_t length, int prot, int flags, int fd, off_t offset)
 {
 	/* TODO: Implement mmap(). */
@@ -14,7 +14,7 @@ void *mmap(void *addr, size_t length, int prot, int flags, int fd, off_t offset)
 		errno = -parametru;
 		return MAP_FAILED;
 	}
-	return (void *)parametru; //update: am pus cast ca a dat warning ca functia void intoarce long (*mergea si inainte*)
+	return (void *)parametru; //update: added cast because function gave warning that void function returns long (*it worked before too*)
 }
 
 //memory remap -> mremap
@@ -31,7 +31,7 @@ void *mremap(void *old_address, size_t old_size, size_t new_size, int flags)
 	return (void *)parametru;
 }
 
-//munmap = elibereaza memorie hardcore way
+//munmap = frees memory the hardcore way
 int munmap(void *addr, size_t length)
 {
 	/* TODO: Implement munmap(). */
